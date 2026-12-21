@@ -1,0 +1,6 @@
+{
+  "name": "SIGNALOPS",
+  "description": "Intelligent Incident Management & Observability Platform — Monitor. Detect. Investigate. Resolve.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
