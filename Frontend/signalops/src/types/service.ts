@@ -1,11 +1,12 @@
+/**
+ * Shared Service domain types for SIGNALOPS (Sprint 1).
+ * Shared between Member 1 (Service Registration) and Member 2 (Overview & Service Listing).
+ */
+
 export type ServiceEnvironment = 'DEVELOPMENT' | 'STAGING' | 'PRODUCTION';
 
 export type ServiceStatus = 'HEALTHY' | 'DEGRADED' | 'UNHEALTHY' | 'UNKNOWN';
 
-/**
- * Shared Service entity aligned with Member 2 (Overview & Service Listing)
- * and future Spring Boot API DTO contract.
- */
 export interface Service {
   id: string;
   name: string;
@@ -19,56 +20,50 @@ export interface Service {
   updatedAt: string;
 }
 
-export interface CreateServicePayload {
-  name: string;
-  description?: string;
-  baseUrl: string;
-  environment: ServiceEnvironment;
-  healthCheckEndpoint: string;
-  owner: string;
+export type NewServiceInput = Omit<Service, 'id' | 'createdAt' | 'updatedAt'> & {
+  id?: string;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+export interface DashboardSummary {
+  total: number;
+  healthy: number;
+  degraded: number;
+  unhealthy: number;
+  unknown: number;
+  byEnvironment: Record<ServiceEnvironment, number>;
 }
 
-export const SERVICE_ENVIRONMENT_OPTIONS: ReadonlyArray<{
-  value: ServiceEnvironment;
+export interface StatusChartDatum {
+  status: ServiceStatus;
   label: string;
-}> = [
-  { value: 'DEVELOPMENT', label: 'Development' },
-  { value: 'STAGING', label: 'Staging' },
-  { value: 'PRODUCTION', label: 'Production' },
-];
+  count: number;
+  percentage: number;
+  color: string;
+}
 
-export const SERVICE_STATUS_LABELS: Record<ServiceStatus, string> = {
-  HEALTHY: 'Healthy',
-  DEGRADED: 'Degraded',
-  UNHEALTHY: 'Unhealthy',
-  UNKNOWN: 'Unknown',
-};
+export type ActivityType = 'REGISTERED' | 'UPDATED';
 
-export const SERVICE_ENVIRONMENT_LABELS: Record<ServiceEnvironment, string> = {
-  DEVELOPMENT: 'Development',
-  STAGING: 'Staging',
-  PRODUCTION: 'Production',
-};
+export interface ActivityEvent {
+  id: string;
+  serviceId: string;
+  serviceName: string;
+  environment: ServiceEnvironment;
+  status: ServiceStatus;
+  owner: string;
+  type: ActivityType;
+  timestamp: string;
+  message: string;
+}
 
-export type ServiceErrorCode =
-  | 'DUPLICATE_NAME'
-  | 'VALIDATION_ERROR'
-  | 'NOT_FOUND'
-  | 'STORAGE_ERROR'
-  | 'UNKNOWN_ERROR';
+export type ServiceSortField = 'name' | 'createdAt';
+export type SortDirection = 'asc' | 'desc';
 
-export class ServiceRegistrationError extends Error {
-  public readonly code: ServiceErrorCode;
-  public readonly field?: keyof CreateServicePayload;
-
-  constructor(
-    message: string,
-    code: ServiceErrorCode = 'UNKNOWN_ERROR',
-    field?: keyof CreateServicePayload
-  ) {
-    super(message);
-    this.name = 'ServiceRegistrationError';
-    this.code = code;
-    this.field = field;
-  }
+export interface ServiceFilterState {
+  searchQuery: string;
+  environment: ServiceEnvironment | 'ALL';
+  status: ServiceStatus | 'ALL';
+  sortField: ServiceSortField;
+  sortDirection: SortDirection;
 }

@@ -12,7 +12,6 @@
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
-    "@hookform/resolvers": "^7.0.24",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
     "axios": "^1.22.0",
@@ -21,11 +20,10 @@
     "lucide-react": "^0.546.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
-    "react-hook-form": "^7.94.0",
     "react-router-dom": "^7.18.8",
+    "recharts": "^3.11.3",
     "sonner": "^2.0.8",
-    "vite": "^8.3.0",
-    "zod": "^3.24.2"
+    "vite": "^8.3.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

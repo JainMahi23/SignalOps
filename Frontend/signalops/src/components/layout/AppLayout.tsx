@@ -1,32 +1,26 @@
 import { useState, type ReactNode } from 'react';
+import { Header } from '@/src/components/layout/Header';
 import { Sidebar } from '@/src/components/layout/Sidebar';
-import { TopHeader } from '@/src/components/layout/TopHeader';
-import { AddServiceModal } from '@/src/components/services/AddServiceModal';
-import { useServices } from '@/src/context/ServicesContext';
 
 interface AppLayoutProps {
   children: ReactNode;
 }
 
+/**
+ * Shared persistent application shell coordinated across Member 1 & Member 2.
+ */
 export function AppLayout({ children }: AppLayoutProps) {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { isAddModalOpen, closeAddModal } = useServices();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-[#0A0E17] text-[#E6ECF5]">
-      <Sidebar
-        isMobileOpen={isMobileMenuOpen}
-        onCloseMobile={() => setIsMobileMenuOpen(false)}
-      />
-
-      <div className="flex flex-1 flex-col min-w-0">
-        <TopHeader onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <div className="mx-auto w-full max-w-[1280px]">{children}</div>
+    <div className="flex min-h-screen bg-[#090D16] text-slate-100">
+      <Sidebar isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Header onOpenMenu={() => setMobileMenuOpen(true)} />
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
+          {children}
         </main>
       </div>
-
-      <AddServiceModal isOpen={isAddModalOpen} onClose={closeAddModal} />
     </div>
   );
 }
